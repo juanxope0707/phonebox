@@ -721,6 +721,15 @@ W.meters = {
   },
 };
 
+// The label a short quota widget shows (style.css swaps it in): "5-hour session" -> "5 hours", "Weekly · Fable" -> "Fable".
+function shortQuotaLabel(s) {
+  if (!s || typeof s !== 'string') return s;
+  let m;
+  if ((m = /^(\d+(?:\.\d+)?)-hour session$/.exec(s))) return quotaText(`${m[1]}-hour`);
+  if ((m = /^Weekly · (.+)$/.exec(s))) return m[1];
+  return quotaText(s);
+}
+
 W.quotas = {
   needs: ['quotas', 'tick'],
   /**
@@ -862,7 +871,7 @@ W.quotas = {
           const pctEl = h('div', 'q-pct', String(Math.round(l.percent)), h('small', null, '%'));
           if (compact) pctEl.style.fontSize = 'calc(22px * var(--widget-font-scale, 1))';
           dial.appendChild(pctEl);
-          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', quotaText(l.label)), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt) || quotaText(l.resetDescription) || ''),
+          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-label', h('span', 'q-l-full', quotaText(l.label)), h('span', 'q-l-short', shortQuotaLabel(l.label))), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt) || quotaText(l.resetDescription) || ''),
             pace ? h('div', 'q-pace ' + pace.cls, pace.text) : null));
         }
         if (!p.limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));

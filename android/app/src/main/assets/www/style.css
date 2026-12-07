@@ -690,6 +690,22 @@ body.offline .w-media.phone-song .offline-msg { display: none; }
 .q-ov-val { font-size: clamp(18px, 8cqh, 26px); font-weight: 600; color: var(--text); white-space: nowrap; }
 @container (max-height: 200px) { .q-reset, .q-pace, .q-foot, .q-details { display: none; } .q-dial { width: min(58cqh, 124px); } }
 @container (max-width: 420px) { .q-grid { flex-direction: column; } }
+/* Two rows on a phone: a smaller head, the rings filling what is left, and the short labels ("5 hours", "Fable"). */
+.q-l-short { display: none; }
+@container (max-height: 150px) {
+  .q-card { padding: 5px 10px; border-radius: 14px; }
+  .q-head { gap: 6px; }
+  .q-logo { font-size: 13px; }
+  .q-name { font-size: 12.5px; }
+  .q-plan { font-size: 9.5px; padding: 1px 6px; }
+  .q-upd { display: none; }
+  .q-rings:not(.q-rings-grid) { margin-block: 2px 0; align-items: center; }
+  .q-dial { width: min(56cqh, 84px); }
+  .q-pct { font-size: min(17cqh, 20px); }
+  .q-label { font-size: 11px; margin-top: 2px; }
+  .q-l-full { display: none; }
+  .q-l-short { display: inline; }
+}
 
 /* ---------- sessions & GitHub ---------- */
 .w-sessions, .w-github { padding: 10px 12px; display: flex; flex-direction: column; }
