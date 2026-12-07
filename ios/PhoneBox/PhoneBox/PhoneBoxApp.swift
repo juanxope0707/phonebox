@@ -3,6 +3,8 @@ import SwiftUI
 @main
 struct PhoneBoxApp: App {
     @StateObject private var pairing = PairingStore()
+    @StateObject private var screenAwake = ScreenAwake()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -13,6 +15,11 @@ struct PhoneBoxApp: App {
                 .onOpenURL { url in
                     pairing.open(url)
                 }
+                .onAppear { screenAwake.start() }
+        }
+        .onChange(of: scenePhase) { phase in
+            // iOS resets the idle timer when the app leaves the foreground: set it again on return.
+            if phase == .active { screenAwake.update() }
         }
     }
 }
