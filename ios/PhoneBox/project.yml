@@ -36,9 +36,6 @@ targets:
             CFBundleURLSchemes:
               - phonebox
         LSRequiresIPhoneOS: true
-        # Without a scene manifest the SwiftUI app can start in the legacy window mode, which does not rotate.
-        UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UIStatusBarHidden: true
