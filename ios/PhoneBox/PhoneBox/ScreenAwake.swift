@@ -1,32 +1,16 @@
 import SwiftUI
 import UIKit
 
-/// Keeps the screen on while the iPhone is charging, like the Android app's "keep awake" on the charger.
-/// On battery the normal Auto-Lock applies again, so the panel never drains an unplugged phone.
+/// Keeps the screen on for as long as the panel is open, on the charger or on battery. Auto-Lock never turns it off;
+/// the side button still locks the iPhone at once, and the screen stays on again when the panel comes back.
 final class ScreenAwake: ObservableObject {
-    private var observer: NSObjectProtocol?
-
-    /// Called on the main thread (onAppear); the notification is delivered on the main queue too.
+    /// Called on the main thread (onAppear).
     func start() {
-        UIDevice.current.isBatteryMonitoringEnabled = true
-        if observer == nil {
-            observer = NotificationCenter.default.addObserver(
-                forName: UIDevice.batteryStateDidChangeNotification,
-                object: nil,
-                queue: .main
-            ) { [weak self] _ in
-                self?.update()
-            }
-        }
         update()
     }
 
+    /// iOS resets the idle timer when the app leaves the foreground: PhoneBoxApp calls this again on return.
     func update() {
-        let state = UIDevice.current.batteryState
-        UIApplication.shared.isIdleTimerDisabled = (state == .charging || state == .full)
-    }
-
-    deinit {
-        if let observer { NotificationCenter.default.removeObserver(observer) }
+        UIApplication.shared.isIdleTimerDisabled = true
     }
 }
